@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miga y Cacao, pastelería</title>
+<meta name="claude:search" content="Landing page de una pastelería en español, con fotografías reales de tortas, panes y hojaldres. Se recorre un horario de hornadas, se agregan productos a un pedido y se arma una torta en 3D eligiendo pisos, bizcocho, cobertura, glaseado y mensaje. Colores chocolate, crema y rosa; el hero se cubre de chocolate derretido al bajar. También: bakery website, cake shop, configurador de tortas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Reenie+Beanie&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="salto" href="#vitrina">Saltar a la vitrina</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio">Miga y Cacao</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#hornadas">Hornadas</a>
+    <a href="#vitrina">Vitrina</a>
+    <a href="#arma">Arma tu torta</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="#visita">Visítanos</a>
+  </nav>
+  <button class="btn-pedido" id="abrirPedido" type="button"><i>Mi pedido</i><b>Pedido</b> <span id="cuenta" aria-live="polite">0</span></button>
+  <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<main>
+<!-- HERO: foto con profundidad + chocolate derretido (js/hero.js) -->
+<section class="hero" id="inicio">
+  <div class="hero-fijo">
+    <div class="hero-foto">
+      <img id="heroImg" src="img/hero.jpg" alt="Torta de chocolate con glaseado que chorrea y rosetones de crema sobre una base blanca calada" fetchpriority="high">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-texto">
+      <h1>La torta que se acaba primero</h1>
+      <p>Tortas, panes y hojaldres horneados cada madrugada. Llévate la de hoy o diseña la tuya y recógela en 48 horas.</p>
+      <div class="acciones">
+        <a class="btn" href="#vitrina">Ver la vitrina de hoy</a>
+        <a class="btn claro" href="#arma">Armar mi torta</a>
+      </div>
+    </div>
+    <canvas id="glaseCanvas" aria-hidden="true"></canvas>
+    <p class="hero-paso" aria-hidden="true">Aquí el día empieza a las tres y media</p>
+  </div>
+</section>
+
+<!-- HORNADAS: recorrido horizontal con ScrollTrigger -->
+<section class="hornadas" id="hornadas">
+  <div class="horn-fijo">
+    <div class="horn-cab">
+      <svg class="reloj" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56"/><g id="marcas"></g>
+        <line id="hHora" x1="60" y1="60" x2="60" y2="32"/><line id="hMin" x1="60" y1="60" x2="60" y2="18"/><circle class="eje" cx="60" cy="60" r="3.5"/>
+      </svg>
+      <div>
+        <h2>Lo que sale del horno, a su hora</h2>
+        <p>Ven a la hora de tu antojo: así lo encuentras tibio.</p>
+      </div>
+    </div>
+    <div class="pista" id="pista" tabindex="0" role="group" aria-label="Hornadas del día, desplázate a los lados">
+      <article data-h="3.5"><figure><img src="img/pan-campo.jpg" alt="Hogaza de pan de campo con corteza dorada y enharinada"></figure><div><time>3:30</time><h3>Pan de campo</h3><p>Masa madre que fermentó toda la noche en frío. Corteza gruesa, miga húmeda.</p></div></article>
+      <article class="ancha" data-h="5"><figure><img src="img/croissant-azucar.jpg" alt="Croissants dorados mientras les cae azúcar en polvo"></figure><div><time>5:00</time><h3>Croissants</h3><p>Tres vueltas de mantequilla y un reposo entre cada una. Se terminan antes de las diez.</p></div></article>
+      <article data-h="8"><figure><img src="img/roles.jpg" alt="Roles de canela y cacao vistos desde arriba en su bandeja" loading="lazy"></figure><div><time>8:00</time><h3>Roles de canela y cacao</h3><p>Salen en bandeja entera, con azúcar perlada encima.</p></div></article>
+      <article class="ancha" data-h="11"><figure><img src="img/tartaletas.jpg" alt="Tartaletas con crema, frambuesas, arándanos y grosellas" loading="lazy"></figure><div><time>11:00</time><h3>Tartaletas de frutos rojos</h3><p>Base de avena tostada, crema de yogur y fruta puesta al momento.</p></div></article>
+      <article data-h="14"><figure><img src="img/goteo.jpg" alt="Torta blanca con chorreado de chocolate oscuro" loading="lazy"></figure><div><time>14:00</time><h3>Tortas glaseadas</h3><p>El chocolate se vierte cuando la crema ya está fría. Ahí nace el chorreado.</p></div></article>
+    </div>
+  </div>
+</section>
+<div class="chorreo" data-chorreo></div>
+
+<!-- VITRINA -->
+<section class="vitrina caja" id="vitrina">
+  <div class="cab">
+    <h2>La vitrina de hoy</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar productos"></div>
+  </div>
+  <div class="rejilla" id="rejilla"></div>
+</section>
+
+<!-- CONFIGURADOR 3D (js/torta3d.js) -->
+<section class="arma" id="arma">
+  <div class="arma-in">
+    <div class="escena"><div class="escena-fija">
+      <canvas id="tortaCanvas" tabindex="0" role="img" aria-label="Vista 3D de tu torta. Usa las flechas izquierda y derecha para girarla."></canvas>
+      <p class="nota nota-gira" id="notaGira">arrástrala para girarla</p>
+      <button type="button" class="btn claro corte" id="corte" aria-pressed="true">Cerrar la torta</button>
+    </div></div>
+    <form class="opciones" id="opciones">
+      <h2>Arma tu torta</h2>
+      <p>Elige y mírala cambiar. Puedes abrirla para ver el bizcocho.</p>
+      <div id="grupos"></div>
+      <label class="campo" for="mensaje">Mensaje en la placa
+        <input id="mensaje" name="mensaje" maxlength="18" autocomplete="off" value="Feliz cumple">
+        <small>Hasta 18 letras. Déjalo vacío si la quieres sin placa.</small>
+      </label>
+      <div class="total">
+        <p><strong id="precioTorta">$0</strong><span id="porciones"></span></p>
+        <button class="btn" type="submit">Agregar mi torta</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="oficio" id="oficio">
+  <img src="img/vitrina.jpg" alt="Mostrador de la pastelería iluminado, lleno de panes y tortas" loading="lazy">
+  <div class="oficio-txt">
+    <h2>Mantequilla, cacao y paciencia</h2>
+    <p>Trabajamos con cacao fino de aroma, mantequilla de verdad y fruta de temporada. No usamos premezclas ni congelamos masas: lo que no se vende en el día se dona al cierre.</p>
+  </div>
+</section>
+<div class="chorreo" data-chorreo></div>
+
+<!-- GALERÍA -->
+<section class="galeria" aria-label="Galería de fotografías">
+  <div class="col" data-v="-60"><img src="img/bodas.jpg" alt="Torta de bodas de tres pisos con frutillas y arándanos" loading="lazy"><img src="img/donas.jpg" alt="Donas glaseadas de varios sabores" loading="lazy"></div>
+  <div class="col" data-v="70"><img src="img/macarons.jpg" alt="Macarons de colores pastel" loading="lazy"><img src="img/hogaza.jpg" alt="Hogaza de pan en canasta con un paño de lino" loading="lazy"></div>
+  <div class="col" data-v="-30"><img src="img/merengue.jpg" alt="Tarta de limón con merengue tostado y una porción cortada" loading="lazy"><img src="img/cupcakes.jpg" alt="Cupcakes con flores de crema rosada" loading="lazy"></div>
+</section>
+
+<!-- PEDIDOS -->
+<section class="pedidos caja" id="pedidos">
+  <h2>Antes de pedir</h2>
+  <div class="dudas">
+    <details open><summary>¿Con cuánta anticipación pido una torta?</summary><p>48 horas para tortas de uno y dos pisos. Para las de tres pisos, una semana.</p></details>
+    <details><summary>¿Entregan a domicilio?</summary><p>Sí, de martes a sábado entre las 10:00 y las 17:00. Las tortas de tres pisos las llevamos y montamos nosotros.</p></details>
+    <details><summary>¿Tienen opciones sin gluten o sin lácteos?</summary><p>Hacemos versiones sin gluten y sin lácteos por encargo. Se hornean en la misma cocina, donde también hay trigo, leche, huevo y nueces, así que no son aptas para personas con alergia severa.</p></details>
+    <details><summary>¿Puedo cambiar o cancelar mi pedido?</summary><p>Hasta 24 horas antes de la entrega, sin costo. Después ya estamos horneando.</p></details>
+  </div>
+</section>
+
+<!-- VISITA -->
+<section class="visita" id="visita">
+  <div class="caja visita-in">
+    <div>
+      <h2>Pasa por algo tibio</h2>
+      <address>Calle del Cacao 123, esquina<br>099 000 0000<br>hola@migaycacao.example</address>
+      <table>
+        <caption>Horario</caption>
+        <tr><th scope="row">Martes a viernes</th><td>6:30 a 19:00</td></tr>
+        <tr><th scope="row">Sábado</th><td>7:00 a 19:00</td></tr>
+        <tr><th scope="row">Domingo</th><td>7:00 a 13:00</td></tr>
+        <tr><th scope="row">Lunes</th><td>Cerrado</td></tr>
+      </table>
+    </div>
+    <form id="boletin">
+      <label for="correo">Te avisamos cuando haya hornada especial</label>
+      <div><input id="correo" type="email" required placeholder="tu@correo.com" autocomplete="email"><button class="btn" type="submit">Avisarme</button></div>
+      <p id="boletinMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="pie-marca" aria-hidden="true">Miga y Cacao</p>
+  <p>Marca, precios, horarios y datos de contacto de ejemplo.</p>
+</footer>
+
+<dialog id="cajon" aria-labelledby="tituloCajon">
+  <div class="cajon-cab"><h2 id="tituloCajon">Mi pedido</h2><button type="button" id="cerrarPedido">Cerrar</button></div>
+  <ul id="lineas"></ul>
+  <div class="cajon-pie">
+    <p><span>Total</span><strong id="totalPedido">$0.00</strong></p>
+    <button class="btn" type="button" id="copiar">Copiar pedido</button>
+    <p id="copiarMsg" role="status"></p>
+  </div>
+</dialog>
+
+<!-- Librerías incluidas en el proyecto: GSAP 3.12.5 y Three.js 0.170. Scripts clásicos, sin módulos ni CDN -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="js/main.js"></script>
+<script src="vendor/three-0.170.0.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/torta3d.js"></script>
+</body>
+</html>
